@@ -36,7 +36,7 @@ public class ArkProviderFactory implements PidProviderFactory {
             String managedList = JvmSettings.PID_PROVIDER_MANAGED_LIST.lookupOptional(providerId).orElse("");
             String excludedList = JvmSettings.PID_PROVIDER_EXCLUDED_LIST.lookupOptional(providerId).orElse("");
 
-            String baseUrl = System.getProperty("dataverse.pid." + providerId + ".base-url", "https://n2t.net/ark:/");
+            String baseUrl = System.getProperty("dataverse.pid." + providerId + ".base-url", "https://n2t.net/ark:");
             String separator = System.getProperty("dataverse.pid." + providerId + ".separator", "/");
 
             logger.info("Initializing ArkPidProvider: id=" + providerId + ", authority=" + providerAuthority

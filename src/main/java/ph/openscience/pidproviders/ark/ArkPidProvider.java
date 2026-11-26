@@ -29,7 +29,7 @@ public class ArkPidProvider extends AbstractPidProvider {
                           String managedList, String excludedList, String baseUrl, String separator) {
         super(id, label, PROTOCOL, providerAuthority, providerShoulder, identifierGenerationStyle,
                 datafilePidFormat, managedList, excludedList);
-        this.baseUrl = (baseUrl != null && !baseUrl.isEmpty()) ? baseUrl : "https://n2t.net/ark:/";
+        this.baseUrl = (baseUrl != null && !baseUrl.isEmpty()) ? baseUrl : "https://n2t.net/ark:";
         this.separator = (separator != null && !separator.isEmpty()) ? separator : SEPARATOR;
     }
 
@@ -116,9 +116,17 @@ public class ArkPidProvider extends AbstractPidProvider {
             return null;
         }
         fullIdentifierString = fullIdentifierString.replace("%3A", ":");
-        if (fullIdentifierString.startsWith(getUrlPrefix())) {
-            fullIdentifierString = PROTOCOL + ":" + fullIdentifierString.substring(getUrlPrefix().length());
+        // Strip any known resolver prefix (handling both /ark:/ and /ark: variants)
+        String prefix = getUrlPrefix();
+        if (prefix.endsWith("/")) {
+            prefix = prefix.substring(0, prefix.length() - 1);
         }
+        if (fullIdentifierString.startsWith(prefix + "/")) {
+            fullIdentifierString = PROTOCOL + ":" + fullIdentifierString.substring(prefix.length() + 1);
+        } else if (fullIdentifierString.startsWith(prefix)) {
+            fullIdentifierString = PROTOCOL + ":" + fullIdentifierString.substring(prefix.length());
+        }
+        // Normalize legacy classic-form ark:/ to canonical modern-form ark:
         if (fullIdentifierString.startsWith("ark:/")) {
             fullIdentifierString = "ark:" + fullIdentifierString.substring(5);
         }

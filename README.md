@@ -13,6 +13,7 @@ Starting with version 6.x, Harvard Dataverse introduced a modular Service Provid
 ### Key Features
 * **Zero Core Modifications**: Installs as an external JAR into Dataverse's SPI directory.
 * **Global Resolver Integration**: Pre-configured for N2T and ARKs.org longest-prefix matching.
+* **Modern-Form ARK Compliance**: Emits modern-form ARKs (`https://n2t.net/ark:...`) with seamless backward-compatible resolution for legacy classic-form (`ark:/...`) identifiers.
 * **Flexible Namespace Partitioning**: Supports arbitrary organizational shoulders (e.g. `x1`, `x2`, `x3`).
 * **MicroProfile & JVM Config**: Fully configurable via standard Dataverse container environment variables and Payara system properties.
 * **Zero Marginal Cost**: Eliminates recurring per-deposit commercial registration fees for academic institutions.
@@ -44,7 +45,7 @@ services:
       - 'dataverse_pid_ark_label=Institutional ARK Repository'
       - 'dataverse_pid_ark_authority=YOUR_NAAN_HERE'
       - 'dataverse_pid_ark_shoulder=YOUR_SHOULDER_HERE'
-      - 'dataverse_pid_ark_base__url=https://n2t.net/ark:/'
+      - 'dataverse_pid_ark_base__url=https://n2t.net/ark:'
       - 'dataverse_pid_ark_separator=/'
     volumes:
       - ./spi-providers:/dv/spi-providers
@@ -53,7 +54,7 @@ services:
 ### 3. Start or Restart Dataverse
 When Dataverse boots, Payara's SPI loader automatically detects and registers the provider:
 ```text
-INFO: Initializing ArkPidProvider: id=ark, authority=YOUR_NAAN, shoulder=YOUR_SHOULDER, baseUrl=https://n2t.net/ark:/
+INFO: Initializing ArkPidProvider: id=ark, authority=YOUR_NAAN, shoulder=YOUR_SHOULDER, baseUrl=https://n2t.net/ark:
 ```
 
 ---
@@ -70,8 +71,16 @@ The provider reads parameters defined via container environment variables or Pay
 | `dataverse_pid_ark_label` | `dataverse.pid.ark.label` | Human-readable label displayed in UI | `ARK` |
 | `dataverse_pid_ark_authority` | `dataverse.pid.ark.authority` | Your 5-digit institutional NAAN | *(Required)* |
 | `dataverse_pid_ark_shoulder` | `dataverse.pid.ark.shoulder` | Reserved opaque shoulder prefix (e.g., `x3`) | `""` *(Optional)* |
-| `dataverse_pid_ark_base__url` | `dataverse.pid.ark.base-url` | Global resolver prefix URL | `https://n2t.net/ark:/` |
+| `dataverse_pid_ark_base__url` | `dataverse.pid.ark.base-url` | Global resolver prefix URL | `https://n2t.net/ark:` |
 | `dataverse_pid_ark_separator` | `dataverse.pid.ark.separator` | Delimiter between NAAN and identifier | `/` |
+
+---
+
+## Modern-Form vs. Classic-Form ARKs
+
+Per the [ARK Alliance July 2025 documentation standard update](https://arks.org/news/2025-07-28-documentation-change-from-classic-to-modern-arks/), this provider defaults to emitting **Modern-Form ARKs** (`ark:14373/...` resolving via `https://n2t.net/ark:...`) without the slash after `ark:`. 
+
+To guarantee permanent interoperability, the provider also supports dual-resolution for legacy **Classic-Form ARKs** (`ark:/14373/...` resolving via `https://n2t.net/ark:/...`). Both forms are treated as equivalent in perpetuity.
 
 ---
 

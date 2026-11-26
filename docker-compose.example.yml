@@ -29,7 +29,7 @@ services:
       - 'dataverse_pid_ark_label=Institutional ARK Repository'
       - 'dataverse_pid_ark_authority=YOUR_NAAN_HERE'
       - 'dataverse_pid_ark_shoulder=x3'
-      - 'dataverse_pid_ark_base__url=https://n2t.net/ark:/'
+      - 'dataverse_pid_ark_base__url=https://n2t.net/ark:'
       - 'dataverse_pid_ark_separator=/'
     volumes:
       # Mount the compiled JAR into the container's SPI directory
