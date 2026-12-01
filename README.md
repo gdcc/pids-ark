@@ -8,11 +8,16 @@ Maintained by [OBRA Incorporated](https://obra.openscience.ph) and shared with t
 
 ## Overview
 
-Starting with version 6.x, Harvard Dataverse introduced a modular Service Provider Interface (`dataverse.spi.pidproviders.directory`) for persistent identifiers. This plugin implements Dataverse's `PidProvider` and `PidProviderFactory` interfaces, enabling research repositories to mint, catalog, and resolve ARKs directly through global resolvers such as [N2T.net](https://n2t.net) and [ARKs.org](https://arks.org).
+Starting with version 6.x, Harvard Dataverse introduced a modular Service Provider Interface (`dataverse.spi.pidproviders.directory`) for persistent identifiers. This plugin implements Dataverse's `PidProvider` and `PidProviderFactory` interfaces to provide **initial, local-minting ARK support** without modifying core application code.
+
+### Scope & How Resolution Works
+* **Local Minting (Similar to `PermaLink`)**: This provider mints locally unique ARKs inside Dataverse's database (`ark:<NAAN>/<shoulder><identifier>`) and does **not** call an external per-object registration or metadata-push API (such as EZID or dARK).
+* **Out-of-Band Prefix Resolution**: Global resolution relies on registering your 5-digit institutional **NAAN** (via [ARKs.org](https://arks.org)) and configuring a one-time prefix redirect rule at your resolver (such as [N2T.net](https://n2t.net) longest-prefix matching) pointing your NAAN/shoulder to your Dataverse URL.
+* **Preventing Collisions Across Systems**: Because this plugin checks uniqueness only within your local Dataverse database, each Dataverse installation or external system sharing a NAAN **must** be assigned its own dedicated, non-overlapping shoulder (e.g., `x1`, `x2`, `x3`).
 
 ### Key Features
 * **Zero Core Modifications**: Installs as an external JAR into Dataverse's SPI directory.
-* **Global Resolver Integration**: Pre-configured for N2T and ARKs.org longest-prefix matching.
+* **Prefix-Based Global Resolution**: Pre-configured for N2T.net and ARKs.org longest-prefix matching.
 * **Modern-Form ARK Compliance**: Emits modern-form ARKs (`https://n2t.net/ark:...`) with seamless backward-compatible resolution for legacy classic-form (`ark:/...`) identifiers.
 * **Flexible Namespace Partitioning**: Supports arbitrary organizational shoulders (e.g. `x1`, `x2`, `x3`).
 * **MicroProfile & JVM Config**: Fully configurable via standard Dataverse container environment variables and Payara system properties.
