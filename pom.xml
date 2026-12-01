@@ -11,7 +11,7 @@
 
     <name>Dataverse ARK SPI Provider</name>
     <description>Plug-and-play Archival Resource Key (ARK) Persistent Identifier provider for Harvard Dataverse 6.x+</description>
-    <url>https://github.com/pinoyseoul/dataverse-ark</url>
+    <url>https://github.com/gdcc/pids-ark</url>
 
     <licenses>
         <license>

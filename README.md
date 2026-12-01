@@ -2,7 +2,7 @@
 
 A standalone Java Service Provider Interface plugin enabling native **Archival Resource Key** persistent identifier support in **Harvard Dataverse 6.x+** without modifying core application code.
 
-Maintained by [OBRA Incorporated](https://obra.openscience.ph) and shared with the Global Dataverse Community Consortium.
+Originally engineered by [OBRA Incorporated](https://obra.openscience.ph) ([OpenScience.ph](https://openscience.ph)) and maintained under the Global Dataverse Community Consortium (GDCC).
 
 ---
 
