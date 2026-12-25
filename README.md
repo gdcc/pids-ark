@@ -1,5 +1,7 @@
 # Dataverse ARK Persistent Identifier Provider
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25638361.svg)](https://doi.org/10.5281/zenodo.25638361)
+
 A standalone Java Service Provider Interface plugin enabling native **Archival Resource Key** persistent identifier support in **Harvard Dataverse 6.x+** without modifying core application code.
 
 Originally engineered by [OBRA Incorporated](https://obra.openscience.ph) and maintained under the Global Dataverse Community Consortium (GDCC).
