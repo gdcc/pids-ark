@@ -1,0 +1,40 @@
+{
+  "title": "pids-ark: Native ARK Persistent Identifier Provider for Harvard Dataverse",
+  "upload_type": "software",
+  "access_right": "open",
+  "language": "eng",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "Ang, Nash",
+      "affiliation": "OBRAA",
+      "orcid": "0009-0001-7920-4027"
+    }
+  ],
+  "description": "Research institutions running Harvard Dataverse in regions without funded DOI memberships need an open, fee-free way to mint persistent dataset identifiers natively inside Dataverse.\n\npids-ark implements the Dataverse PID Provider API for Archival Resource Key identifiers, enabling institutional Dataverse installations to mint, update, and resolve ARK identifiers without third-party registration fees.",
+  "keywords": [
+    "Dataverse",
+    "GDCC",
+    "ARK",
+    "persistent identifiers",
+    "research data",
+    "open science",
+    "Java"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/gdcc/pids-ark",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://dataverse.org/",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arks.org/",
+      "relation": "references"
+    }
+  ],
+  "notes": "Maintained under the Global Dataverse Community Consortium. Archived in Software Heritage under Save Request #2804360."
+}
